@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Block World 3D</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a1222;color:#f4f1d8;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+canvas{display:block}
+.p{background:#17251fcc;border:1px solid #526b58;border-radius:10px}
+#stats{position:fixed;left:12px;top:12px;padding:8px 12px;font-weight:700;line-height:1.5;font-size:14px}
+#hot{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);display:flex;gap:6px}
+.s{min-width:50px;background:#17251fcc;border:2px solid #536a56;border-radius:8px;padding:4px;text-align:center;font-size:20px}
+.s small{display:block;font-size:12px;font-weight:800;color:#f8eab9}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);padding:8px 14px;border-radius:20px;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%;text-align:center}
+#toast.show{opacity:1}
+#cross{position:fixed;left:50%;top:50%;width:18px;height:18px;margin:-9px;pointer-events:none}
+#cross:before,#cross:after{content:"";position:absolute;background:#fff;mix-blend-mode:difference}
+#cross:before{left:8px;width:2px;height:18px}#cross:after{top:8px;height:2px;width:18px}
+#ov{position:fixed;inset:0;display:grid;place-items:center;background:#0a1222e6;text-align:center}
+#ov[hidden]{display:none}#ov div{max-width:580px;padding:24px;line-height:1.6}
+h1{margin:0 0 6px;font-size:clamp(26px,5vw,40px)}
+b{display:inline-block;background:#14221b;border:1px solid #637765;border-radius:4px;padding:0 6px;color:#fff0bd}
+button{border:2px solid #6b886e;background:linear-gradient(#42634d,#2e4938);color:#fff3cb;padding:11px 22px;border-radius:9px;font:800 16px inherit;cursor:pointer;box-shadow:0 3px 0 #17251d}
+select{background:#2e4938;color:#fff3cb;border:1px solid #6b886e;border-radius:8px;padding:6px 10px;font-size:14px}
+</style></head><body>
+<div id="stats" class="p"></div><div id="hot"></div><div id="toast" class="p"></div><div id="cross"></div>
+<div id="ov"><div>
+<h1 data-i18n="3d_title"></h1><p data-i18n="3d_tagline"></p>
+<p id="help" data-i18n="3d_controls"></p>
+<p><button id="play" data-i18n="3d_click_to_play"></button></p>
+<p><label><span data-i18n="language"></span>: <select id="lang"></select></label></p>
+</div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(async()=>{
+const $=id=>document.getElementById(id);
+/* ---------- i18n: language.json, English by default ---------- */
+let D;try{D=await(await fetch('language.json',{cache:'no-cache'})).json()}catch(e){
+  document.body.innerHTML='<pre style="padding:20px;white-space:pre-wrap">Could not load language.json ('+e.message+').\nServe this folder with a local server, e.g. python3 -m http.server</pre>';return}
+const LS='blokuLang';let lang;try{lang=localStorage.getItem(LS)}catch(_){}
+if(!D._languages[lang])lang=D._default||'en';
+const t=(k,a)=>{const e=D.strings[k];let s=e?(e[lang]??e.en??e.lv):k;return a?s.replace(/\{(\d+)\}/g,(m,i)=>a[i]??''):s};
+const sel=$('lang');for(const[c,n]of Object.entries(D._languages))sel.add(new Option(n,c,0,c===lang));
+sel.onchange=()=>{lang=sel.value;try{localStorage.setItem(LS,lang)}catch(_){}applyLang()};
+
+/* ---------- world generation (same rules as the 2D game) ---------- */
+const hs=s=>{if(/^\d{1,9}$/.test(s))return Number(s)>>>0;let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}h^=h>>>13;h=Math.imul(h,0x5bd1e995);h^=h>>>15;return(h>>>0)||1};
+const seed=hs(new URLSearchParams(location.search).get('seed')||'0');
+const noise=(x,y,s=0)=>{let n=(Math.imul(seed,-2048144777)+x*374761393+y*668265263+s*1442695041)>>>0;n=(n^(n>>>13))*1274126177>>>0;return((n^(n>>>16))>>>0)/4294967295};
+const vn=(x,y,s)=>{const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=noise(xi,yi,s),b=noise(xi+1,yi,s),c=noise(xi,yi+1,s),d=noise(xi+1,yi+1,s);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v};
+const K=(x,y)=>x+','+y,CH=16;
+const HS={x:19,y:20,w:5,h:4},DOOR=[21,23];
+const inHouse=(x,z)=>x>=HS.x&&x<HS.x+HS.w&&z>=HS.y&&z<HS.y+HS.h;
+const wall=(x,z)=>inHouse(x,z)&&(x==HS.x||x==HS.x+HS.w-1||z==HS.y||z==HS.y+HS.h-1)&&!(x==DOOR[0]&&z==DOOR[1]);
+function genTile(x,y){
+  if(inHouse(x,y))return'floor';
+  const d1=Math.hypot((x-43)*1.1,y-14),d2=Math.hypot(x-9,y-39),d3=Math.hypot((x-32)*1.05,y-18);
+  if(d1<5.4||d2<4.2||d3<4.4)return'water';
+  const sd=Math.hypot(x-22,y-22);let b='grass';
+  if(sd>32+(vn(x/9,y/9,71)-.5)*12){
+    const edge=(noise(x,y,81)-.5)*.08,A=vn(x/55,y/55,11)+edge,B=vn(x/70,y/70,12)+edge;
+    if(B>.66)b=vn(x/7,y/7,72)>.72?'snow':'stoneground';else if(A>.64)b='snow';else if(A<.31)b='swamp';else if(B<.3)b='desert';
+  }
+  if(sd>20){const L=vn(x/13,y/13,21);
+    if(L>.76)return'water';
+    if(b==='swamp'&&noise(x,y,222)>.93)return'water';
+    if(b==='desert'){const O=vn(x/9,y/9,23);if(O>.8)return'water';if(O>.74)return'sand'}
+    if(L>.71&&b!=='stoneground')return'sand';}
+  if(b==='grass'&&(d1<7||d2<5.4||d3<5.8))return'sand';
+  return b;
+}
+let TM=new Map();
+const tile=(x,y)=>{const k=K(x,y);let v=TM.get(k);if(!v){if(TM.size>200000)TM=new Map();v=genTile(x,y);TM.set(k,v)}return v};
+const H=(x,y)=>{const T=tile(x,y);return T==='water'?0:T==='stoneground'?1+Math.round(vn(x/6,y/6,5)*2):1};
+const FX=new Map([[25,25,'tree'],[28,23,'tree'],[29,23,'tree'],[28,28,'rock'],[31,27,'rock'],[33,28,'coal'],[15,27,'tree'],[13,23,'berry'],[27,31,'tree']].map(([x,y,t])=>[K(x,y),t]));
+const HP={tree:3,rock:3,coal:3,ironOre:4,diamondOre:5,berry:1};
+const gone=new Set(),dmg=new Map(),placed=new Set();
+function nodeAt(x,y){
+  const k=K(x,y);if(gone.has(k))return null;
+  let ty=FX.get(k);
+  if(!ty){
+    if(Math.abs(x-22)<6&&Math.abs(y-22)<6)return null;
+    const T=tile(x,y);if(T!=='grass'&&T!=='snow'&&T!=='swamp'&&T!=='stoneground')return null;
+    const r=noise(x,y,300);
+    ty=r<.085?'tree':r<.125?'rock':r<.145?'coal':T==='stoneground'&&r<.17?'ironOre':T==='stoneground'&&r<.173?'diamondOre':r<.16&&T!=='snow'?'berry':null;
+  }
+  return ty?{type:ty,hp:dmg.get(k)??HP[ty]}:null;
+}
+
+/* ---------- state ---------- */
+const DAY=300,P={x:22.5,y:1,z:26.5};
+let yaw=0,pitch=0,time=0,hp=10,food=10,locked=false,held=false,hitCd=0,hudT=0,saveT=0;
+const inv={wood:2,stone:0,coal:0,iron:0,diamond:0,apple:2,torch:0,block:0};
+const SK='blokuWorld3D:'+seed;let loaded=false;
+try{const d=JSON.parse(localStorage.getItem(SK));if(d){Object.assign(P,{x:d.x,z:d.z});yaw=d.yaw;pitch=d.pitch;Object.assign(inv,d.inv);d.placed.forEach(k=>placed.add(k));d.gone.forEach(k=>gone.add(k));d.dmg.forEach(([k,v])=>dmg.set(k,v));time=d.time;hp=d.hp;food=d.food;loaded=true}}catch(_){}
+function save(msg){try{localStorage.setItem(SK,JSON.stringify({x:P.x,z:P.z,yaw,pitch,inv,placed:[...placed],gone:[...gone],dmg:[...dmg],time,hp,food}));if(msg)toast(t('game_saved_on_this_device'))}catch(_){}}
+let tt;function toast(s){const e=$('toast');e.textContent=s;e.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('show'),2600)}
+const ITEMS=[['wood','🪵','wood'],['stone','🪨','stone'],['coal','⚫','coal'],['iron','⛓️','iron_ore'],['diamond','💎','diamond'],['apple','🍎','apples'],['torch','🔥','torches'],['block','🧱','blocks']];
+const night=()=>(time%DAY)/DAY>.7;
+function renderHud(){
+  $('hot').innerHTML=ITEMS.map(([k,e,n])=>`<div class="s" title="${t(n)}">${e}<small>${inv[k]}</small></div>`).join('');
+  $('stats').innerHTML=t(night()?'time_night':'time_day',[Math.floor(time/DAY)+1])+`<br>${t('health')}: ❤️ ${Math.ceil(hp)}/10 · ${t('food')}: 🍎 ${Math.ceil(food)}/10`;
+}
+function applyLang(){
+  document.documentElement.lang=lang;document.title=t('3d_title');
+  document.querySelectorAll('[data-i18n]').forEach(e=>e.innerHTML=t(e.dataset.i18n));renderHud();
+}
+applyLang();
+if(typeof THREE==='undefined'){$('help').innerHTML=t('3d_error');$('play').hidden=true;return}
+
+/* ---------- rendering: chunked voxel meshes with vertex colours ---------- */
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:true})}catch(e){$('help').innerHTML=t('3d_error');$('play').hidden=true;return}
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(renderer.domElement);
+const cv=renderer.domElement,scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(75,1,.1,90);
+cam.rotation.order='YXZ';scene.background=new THREE.Color();scene.fog=new THREE.Fog(0,16,44);
+const mat=new THREE.MeshBasicMaterial({vertexColors:true});
+const hx=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255);
+const TC={};for(const[k,v]of Object.entries({grass:'#e1ebf0',floor:'#a87945',water:'#2b6990',sand:'#d3d9da',desert:'#ebe8e0',snow:'#eef5f9',stoneground:'#8f9ca4',swamp:'#b7c8c6'}))TC[k]=hx(v);
+const WALL=hx('#a67c52'),ROOF=hx('#b3423f'),BLK=hx('#9a673d');
+const dots=c=>[[.12,0,.12,.76,.7,.76,'#7d848a'],[.08,.2,.3,.2,.22,.2,c],[.4,.45,.08,.22,.2,.2,c],[.62,.15,.66,.2,.22,.2,c]];
+const NM={
+  tree:[[.38,0,.38,.24,1.5,.24,'#6b4a2b'],[.1,1.1,.1,.8,.8,.8,'#3d7a47'],[.25,1.9,.25,.5,.6,.5,'#4d9157'],[.25,2.5,.25,.5,.1,.5,'#f2f7fa']],
+  rock:[[.15,0,.15,.7,.5,.7,'#8d949a'],[.3,.5,.3,.4,.2,.4,'#a3aab0']],
+  coal:dots('#15181b'),ironOre:dots('#d09a6a'),diamondOre:dots('#5ef2ff'),
+  berry:[[.15,0,.15,.7,.55,.7,'#3d7a45'],[.25,.5,.25,.14,.14,.14,'#d9453d'],[.6,.4,.4,.14,.14,.14,'#d9453d'],[.4,.3,.65,.14,.14,.14,'#d9453d']]};
+for(const k in NM)NM[k]=NM[k].map(b=>[...b.slice(0,6),hx(b[6])]);
+const NH={tree:2.6,rock:.7,coal:.7,ironOre:.7,diamondOre:.7,berry:.7};
+function box(P,C,x,y,z,w,h,d,c,bt){
+  const x1=x+w,y1=y+h,z1=z+d;
+  const f=[[1,x,y1,z1,x1,y1,z1,x1,y1,z,x,y1,z],[.82,x1,y,z1,x1,y,z,x1,y1,z,x1,y1,z1],[.82,x,y,z,x,y,z1,x,y1,z1,x,y1,z],[.7,x,y,z1,x1,y,z1,x1,y1,z1,x,y1,z1],[.7,x1,y,z,x,y,z,x,y1,z,x1,y1,z]];
+  if(bt)f.push([.5,x,y,z,x1,y,z,x1,y,z1,x,y,z1]);
+  for(const q of h?f:[f[0]])for(const k of[1,2,3,1,3,4]){const o=1+(k-1)*3;P.push(q[o],q[o+1],q[o+2]);C.push(c[0]*q[0],c[1]*q[0],c[2]*q[0])}
+}
+const chunks=new Map(),dirty=new Set();
+const mark=(x,z)=>dirty.add(Math.floor(x/CH)+','+Math.floor(z/CH));
+function build(cx,cz){
+  const key=cx+','+cz,old=chunks.get(key);if(old){scene.remove(old);old.geometry.dispose()}
+  const Pp=[],Cc=[];
+  for(let j=0;j<CH;j++)for(let i=0;i<CH;i++){
+    const x=cx*CH+i,z=cz*CH+j,T=tile(x,z),h=H(x,z),lo=Math.min(h,H(x+1,z),H(x-1,z),H(x,z+1),H(x,z-1));
+    const v=.9+vn(x/4,z/4,91)*.1+noise(x,z,2)*.04,c=TC[T].map(a=>a*v);
+    if(T==='water'){box(Pp,Cc,x,0,z,1,.8,1,c);continue}
+    box(Pp,Cc,x,lo,z,1,h-lo,1,c);
+    const n=nodeAt(x,z);if(n)for(const b of NM[n.type])box(Pp,Cc,x+b[0],h+b[1],z+b[2],b[3],b[4],b[5],b[6]);
+    if(placed.has(K(x,z)))box(Pp,Cc,x,h,z,1,1,1,BLK);
+    if(inHouse(x,z)){
+      if(wall(x,z))box(Pp,Cc,x,h,z,1,2.4,1,WALL);else if(x==DOOR[0]&&z==DOOR[1])box(Pp,Cc,x,h+1.9,z,1,.5,1,WALL);
+      box(Pp,Cc,x,h+2.4,z,1,.3,1,ROOF,1);
+    }
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(Pp,3));g.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3));
+  const m=new THREE.Mesh(g,mat);scene.add(m);chunks.set(key,m);
+}
+const RD=3;
+function stream(max){
+  const pcx=Math.floor(P.x/CH),pcz=Math.floor(P.z/CH);let n=0;
+  for(let r=0;r<=RD&&n<max;r++)for(let dz=-r;dz<=r&&n<max;dz++)for(let dx=-r;dx<=r&&n<max;dx++){
+    if(Math.max(Math.abs(dx),Math.abs(dz))!==r)continue;
+    if(!chunks.has((pcx+dx)+','+(pcz+dz))){build(pcx+dx,pcz+dz);n++}}
+  for(const[k,m]of chunks){const[a,b]=k.split(',').map(Number);if(Math.max(Math.abs(a-pcx),Math.abs(b-pcz))>RD+1){scene.remove(m);m.geometry.dispose();chunks.delete(k)}}
+}
+const hl=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1,1,1)),new THREE.LineBasicMaterial({color:0xffe27a}));hl.visible=false;scene.add(hl);
+
+/* ---------- player, collision, targeting ---------- */
+const solid=(x,z,g)=>{const tx=Math.floor(x),tz=Math.floor(z);
+  if(tile(tx,tz)==='water'||placed.has(K(tx,tz))||wall(tx,tz))return true;
+  const n=nodeAt(tx,tz);return(n&&n.type!=='berry')||H(tx,tz)-g>1.01};
+const blocked=(x,z)=>{const g=H(Math.floor(P.x),Math.floor(P.z));return solid(x-.25,z-.25,g)||solid(x+.25,z-.25,g)||solid(x-.25,z+.25,g)||solid(x+.25,z+.25,g)};
+function target(){
+  const dx=-Math.sin(yaw)*Math.cos(pitch),dy=Math.sin(pitch),dz=-Math.cos(yaw)*Math.cos(pitch);
+  for(let s=.3;s<=4;s+=.1){
+    const x=P.x+dx*s,y=P.y+1.62+dy*s,z=P.z+dz*s,tx=Math.floor(x),tz=Math.floor(z),h=H(tx,tz),k=K(tx,tz),n=nodeAt(tx,tz),pl=placed.has(k);
+    if(pl&&y>=h&&y<=h+1)return{kind:'block',tx,tz,h};
+    if(n&&y>=h&&y<=h+NH[n.type])return{kind:'node',tx,tz,h,n};
+    if(y<h)return{kind:'ground',tx,tz,h};
+  }
+  return{};
+}
+const LOOT={tree:[{wood:3},'tree_chopped_you_got_3_wood'],rock:[{stone:2},'you_got_2_stone'],coal:[{stone:1,coal:2},'you_found_1_stone_and_2'],ironOre:[{iron:2},'you_mined_2_iron_ore'],diamondOre:[{diamond:1},'you_found_a_diamond'],berry:[{apple:2},'you_picked_2_apples']};
+function act(){
+  if(hitCd>0)return;hitCd=.3;const g=target();
+  if(g.kind==='block'){placed.delete(K(g.tx,g.tz));inv.block++;mark(g.tx,g.tz);renderHud();return}
+  if(g.kind!=='node'){toast(t('nothing_to_chop_or_mine_nearby'));return}
+  const k=K(g.tx,g.tz),left=g.n.hp-1;
+  if(left>0){dmg.set(k,left);toast(g.n.type==='tree'?t('chopping_the_tree')+left+t('hits_left'):t('breaking_the_rock_or_ore')+left+t('hits_left'));return}
+  gone.add(k);dmg.delete(k);const[l,m]=LOOT[g.n.type];for(const i in l)inv[i]+=l[i];toast(t(m));mark(g.tx,g.tz);renderHud();
+}
+function place(){
+  const g=target();
+  if(inv.block<1){toast(t('3d_no_block'));return}
+  const ok=g.kind==='ground'&&tile(g.tx,g.tz)!=='water'&&!inHouse(g.tx,g.tz)&&!nodeAt(g.tx,g.tz)&&!placed.has(K(g.tx,g.tz))&&!(g.tx==Math.floor(P.x)&&g.tz==Math.floor(P.z));
+  if(!ok){toast(t('you_can_t_place_a_block'));return}
+  placed.add(K(g.tx,g.tz));inv.block--;mark(g.tx,g.tz);renderHud();toast(t('wood_block_placed'));
+}
+function craft(k){
+  if(k==='block'){if(inv.wood<2){toast(t('not_enough_resources')+t('2_wood'));return}inv.wood-=2;inv.block++;toast(t('3d_block_crafted'))}
+  else{if(inv.wood<1||inv.coal<1){toast(t('a_torch_needs_1_wood_and'));return}inv.wood--;inv.coal--;inv.torch++;toast(t('you_crafted_a_torch'))}
+  renderHud();
+}
+function eat(){
+  if(inv.apple<1){toast(t('you_have_no_apples'));return}
+  if(food>=10){toast(t('your_food_is_already_full'));return}
+  inv.apple--;food=Math.min(10,food+4);toast(t('you_ate_an_apple_strength_restored'));renderHud();
+}
+
+/* ---------- input ---------- */
+const keys={};
+addEventListener('keydown',e=>{keys[e.code]=1;if(!locked||e.repeat)return;
+  if(e.code==='KeyE')act();else if(e.code==='KeyB')place();else if(e.code==='KeyC')craft('block');else if(e.code==='KeyF')craft('torch');else if(e.code==='Digit3')eat()});
+addEventListener('keyup',e=>keys[e.code]=0);addEventListener('blur',()=>{for(const k in keys)keys[k]=0;held=false});
+addEventListener('mousemove',e=>{if(!locked)return;yaw-=e.movementX*.0022;pitch=Math.max(-1.5,Math.min(1.5,pitch-e.movementY*.0022))});
+cv.addEventListener('mousedown',e=>{if(!locked)return;if(e.button===0){held=true;act()}else if(e.button===2)place()});
+addEventListener('mouseup',()=>held=false);cv.addEventListener('contextmenu',e=>e.preventDefault());
+$('play').onclick=()=>cv.requestPointerLock();
+document.addEventListener('pointerlockchange',()=>{locked=document.pointerLockElement===cv;$('ov').hidden=locked;held=false;if(!locked)save()});
+function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+/* ---------- main loop ---------- */
+const SD=new THREE.Color('#bcd9ee'),SN=new THREE.Color('#0a1222'),sky=new THREE.Color();
+function bright(){const f=(time%DAY)/DAY;return f<.65?1:f<.75?1-(f-.65)*7.5:f<.93?.25:.25+(f-.93)*10.7}
+function update(dt){
+  const f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0),s=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
+  if(f||s){
+    const sp=(keys.ShiftLeft||keys.ShiftRight?4.7:3.1)*dt/Math.hypot(f,s),sn=Math.sin(yaw),cs=Math.cos(yaw),dx=(-sn*f+cs*s)*sp,dz=(-cs*f-sn*s)*sp;
+    if(!blocked(P.x+dx,P.z))P.x+=dx;if(!blocked(P.x,P.z+dz))P.z+=dz;
+  }
+  hitCd=Math.max(0,hitCd-dt);if(held)act();
+  time+=dt;food=Math.max(0,food-dt/40);
+  if(food>=7&&hp<10)hp=Math.min(10,hp+dt/8);else if(food<=0&&hp>1)hp-=dt/10;
+  if((saveT+=dt)>12){saveT=0;save()}
+}
+let last=performance.now();
+function loop(now){
+  requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/1000);last=now;
+  if(locked)update(dt);
+  P.y+=(H(Math.floor(P.x),Math.floor(P.z))-P.y)*Math.min(1,dt*12);
+  stream(2);if(dirty.size){for(const k of dirty){const[a,b]=k.split(',').map(Number);if(chunks.has(k))build(a,b)}dirty.clear()}
+  const b0=bright(),b=Math.max(b0,inv.torch>0?.55:0);
+  sky.copy(SN).lerp(SD,(b0-.25)/.75);scene.background.copy(sky);scene.fog.color.copy(sky);mat.color.setRGB(b,b,Math.min(1,b*1.12));
+  cam.position.set(P.x,P.y+1.62,P.z);cam.rotation.set(pitch,yaw,0);
+  const g=locked?target():{};hl.visible=g.kind==='node'||g.kind==='block';
+  if(hl.visible){const hh=g.kind==='node'?NH[g.n.type]:1;hl.scale.set(1.02,hh,1.02);hl.position.set(g.tx+.5,g.h+hh/2,g.tz+.5)}
+  if((hudT-=dt)<=0){hudT=.5;renderHud()}
+  renderer.render(scene,cam);
+}
+for(let i=0;i<30;i++)stream(2);
+toast(loaded?t('your_saved_adventure_was_loaded'):t('welcome_to_block_world'));
+requestAnimationFrame(loop);
+})();
+</script></body></html>

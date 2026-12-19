@@ -1,0 +1,1506 @@
+{
+ "_comment": "Add a language by adding a code to _languages and a matching field to every string. Missing fields fall back to en, then lv.",
+ "_default": "en",
+ "_languages": {
+  "lv": "Latviešu",
+  "en": "English"
+ },
+ "strings": {
+  "winter_outfit": {
+   "lv": "Ziemas tērps",
+   "en": "Winter outfit"
+  },
+  "forest_outfit": {
+   "lv": "Meža tērps",
+   "en": "Forest outfit"
+  },
+  "miner_outfit": {
+   "lv": "Kalnrača tērps",
+   "en": "Miner outfit"
+  },
+  "fisher_outfit": {
+   "lv": "Zvejnieka tērps",
+   "en": "Fisher outfit"
+  },
+  "pajamas": {
+   "lv": "Pidžama",
+   "en": "Pajamas"
+  },
+  "enter_house": {
+   "lv": "Ieiet mājā",
+   "en": "Enter house"
+  },
+  "leave_house": {
+   "lv": "Iziet no mājas",
+   "en": "Leave house"
+  },
+  "change_clothes": {
+   "lv": "Pārģērbties",
+   "en": "Change clothes"
+  },
+  "web_audio_is_not_available": {
+   "lv": "Web Audio nav pieejams",
+   "en": "Web Audio is not available"
+  },
+  "the_browser_blocked_sound": {
+   "lv": "Pārlūks bloķēja skaņu",
+   "en": "The browser blocked sound"
+  },
+  "stone": {
+   "lv": "Akmeņi",
+   "en": "Stone"
+  },
+  "iron_ore": {
+   "lv": "Dzelzs rūda",
+   "en": "Iron ore"
+  },
+  "apples": {
+   "lv": "Āboli",
+   "en": "Apples"
+  },
+  "torches": {
+   "lv": "Lāpas",
+   "en": "Torches"
+  },
+  "wooden_sword": {
+   "lv": "Koka zobens",
+   "en": "Wooden sword"
+  },
+  "stone_sword": {
+   "lv": "Akmeņu zobens",
+   "en": "Stone sword"
+  },
+  "iron_sword": {
+   "lv": "Dzelzs zobens",
+   "en": "Iron sword"
+  },
+  "diamond_sword": {
+   "lv": "Dimanta zobens",
+   "en": "Diamond sword"
+  },
+  "in_the_house": {
+   "lv": "Mājā",
+   "en": "In the house"
+  },
+  "snow_dunes": {
+   "lv": "Sniega kāpas",
+   "en": "Snow dunes"
+  },
+  "snowfields": {
+   "lv": "Sniega lauki",
+   "en": "Snowfields"
+  },
+  "frosted_highlands": {
+   "lv": "Sarmotā augstiene",
+   "en": "Frosted highlands"
+  },
+  "frozen_swamp": {
+   "lv": "Aizsalušais purvs",
+   "en": "Frozen swamp"
+  },
+  "icy_water": {
+   "lv": "Ledains ūdens",
+   "en": "Icy water"
+  },
+  "frozen_shore": {
+   "lv": "Aizsalis krasts",
+   "en": "Frozen shore"
+  },
+  "winter_forest": {
+   "lv": "Ziemas mežs",
+   "en": "Winter forest"
+  },
+  "in_the_house_2": {
+   "lv": "Mājā 🏠",
+   "en": "In the house 🏠"
+  },
+  "on_the_fishing_pier": {
+   "lv": "Uz makšķerēšanas laipas 🎣",
+   "en": "On the fishing pier 🎣"
+  },
+  "in_the_snow_dunes": {
+   "lv": "Sniega kāpās 🏔️",
+   "en": "In the snow dunes 🏔️"
+  },
+  "in_the_snowfields": {
+   "lv": "Sniega laukos ❄️",
+   "en": "In the snowfields ❄️"
+  },
+  "in_the_rocky_highlands": {
+   "lv": "Akmeņu augstienēs ⛰️",
+   "en": "In the rocky highlands ⛰️"
+  },
+  "in_the_frozen_swamp": {
+   "lv": "Aizsalušajā purvā 🧊",
+   "en": "In the frozen swamp 🧊"
+  },
+  "near_your_house": {
+   "lv": "Pie savas mājas",
+   "en": "Near your house"
+  },
+  "on_the_winter_forest_trails": {
+   "lv": "Ziemas meža takās ❄️",
+   "en": "On the winter forest trails ❄️"
+  },
+  "far_out_in_the_world": {
+   "lv": "Tālā pasaulē",
+   "en": "Far out in the world"
+  },
+  "open_chest": {
+   "lv": "📦 ATVĒRT LĀDI",
+   "en": "📦 OPEN CHEST"
+  },
+  "chest": {
+   "lv": "📦 LĀDE",
+   "en": "📦 CHEST"
+  },
+  "open_chest_2": {
+   "lv": "📦 Atvērt lādi",
+   "en": "📦 Open chest"
+  },
+  "chest_indoors": {
+   "lv": "📦 Lāde (mājā)",
+   "en": "📦 Chest (indoors)"
+  },
+  "sleep": {
+   "lv": "🛏️ GULĒT",
+   "en": "🛏️ SLEEP"
+  },
+  "bed": {
+   "lv": "🛏️ GULTA",
+   "en": "🛏️ BED"
+  },
+  "sleep_in_bed": {
+   "lv": "🛏️ Gulēt gultā",
+   "en": "🛏️ Sleep in bed"
+  },
+  "bed_indoors": {
+   "lv": "🛏️ Gulta (mājā)",
+   "en": "🛏️ Bed (indoors)"
+  },
+  "fish": {
+   "lv": "🎣 MAKŠĶERĒT",
+   "en": "🎣 FISH"
+  },
+  "rod": {
+   "lv": "🎣 MAKŠĶERE",
+   "en": "🎣 ROD"
+  },
+  "fish_2": {
+   "lv": "🎣 Makšķerēt",
+   "en": "🎣 Fish"
+  },
+  "fish_on_the_pier": {
+   "lv": "🎣 Makšķerēt (uz laipas)",
+   "en": "🎣 Fish (on the pier)"
+  },
+  "empty_slot": {
+   "lv": "Tukša vieta",
+   "en": "Empty slot"
+  },
+  "quantity": {
+   "lv": ", daudzums ",
+   "en": ", quantity "
+  },
+  "a_torch_is_in_your_bag": {
+   "lv": "Lāpa ir tavā somā 🔥",
+   "en": "A torch is in your bag 🔥"
+  },
+  "you_have_no_blocks_yet_open": {
+   "lv": "Tev vēl nav bloku. Atver CRAFT un izgatavo bloku no 2 koksnes! 🧱",
+   "en": "You have no blocks yet. Open CRAFT and make a block from 2 wood! 🧱"
+  },
+  "you_have_no_crafting_table_yet": {
+   "lv": "Tev vēl nav darbagalda. Atver CRAFT un izgatavo to no 4 koksnes! 🧰",
+   "en": "You have no crafting table yet. Open CRAFT and make one from 4 wood! 🧰"
+  },
+  "that_sword_isn_t_in_your": {
+   "lv": "Šis zobens nav tavā somā. Pārbaudi inventāru! ⚔️",
+   "en": "That sword isn't in your bag. Check your inventory! ⚔️"
+  },
+  "selected": {
+   "lv": "Izvēlēts: ",
+   "en": "Selected: "
+  },
+  "this_slot_is_empty_for_now": {
+   "lv": "Šī vieta pagaidām ir tukša.",
+   "en": "This slot is empty for now."
+  },
+  "wood_block": {
+   "lv": "Koka bloks",
+   "en": "Wood block"
+  },
+  "2_wood": {
+   "lv": "2 koksnes",
+   "en": "2 wood"
+  },
+  "you_can_place_one_block_in": {
+   "lv": "Vienu bloku vari novietot pasaulē.",
+   "en": "You can place one block in the world."
+  },
+  "4_wood": {
+   "lv": "4 koksnes",
+   "en": "4 wood"
+  },
+  "place_it_in_the_world_and": {
+   "lv": "Novieto to pasaulē un pieej klāt, lai atvērtu izgatavošanu.",
+   "en": "Place it in the world and stand next to it to open crafting."
+  },
+  "torch": {
+   "lv": "Lāpa",
+   "en": "Torch"
+  },
+  "1_wood_1_coal": {
+   "lv": "1 koksne + 1 ogle",
+   "en": "1 wood + 1 coal"
+  },
+  "useful_when_darkness_falls": {
+   "lv": "Noderīga, kad iestājas tumsa.",
+   "en": "Useful when darkness falls."
+  },
+  "not_enough_resources": {
+   "lv": "Nepietiek resursu: ",
+   "en": "Not enough resources: "
+  },
+  "you_are_using_your_placed_crafting": {
+   "lv": "Tu izmanto savu novietoto darbagaldu. Izgatavošanas receptes ir pieejamas!",
+   "en": "You are using your placed crafting table. Recipes are available!"
+  },
+  "quick_crafting_prepare_blocks_and_a": {
+   "lv": "Ātrā izgatavošana: sagatavo blokus un darbagaldu. Pie novietota darbagalda vari atvērt šo izvēlni ar E.",
+   "en": "Quick crafting: prepare blocks and a crafting table. Next to a placed crafting table you can open this menu with E."
+  },
+  "axe": {
+   "lv": "🪓 Cirvis",
+   "en": "🪓 Axe"
+  },
+  "pickaxe": {
+   "lv": "⛏️ Cirtne",
+   "en": "⛏️ Pickaxe"
+  },
+  "no_tool": {
+   "lv": "🎒 Bez darbarīka",
+   "en": "🎒 No tool"
+  },
+  "now_choose_a_slot_to_move": {
+   "lv": ". Tagad izvēlies vietu, uz kuru pārvietot.",
+   "en": ". Now choose a slot to move it to."
+  },
+  "items_swapped_quick_bar_updated_too": {
+   "lv": "Priekšmeti samainīti vietām! Ātrā josla arī atjaunota. 🎒",
+   "en": "Items swapped! Quick bar updated too. 🎒"
+  },
+  "item_moved": {
+   "lv": "Priekšmets pārvietots! 🎒",
+   "en": "Item moved! 🎒"
+  },
+  "this_item_can_t_be_used": {
+   "lv": "Šo priekšmetu nevar izmantot šajā receptē.",
+   "en": "This item can't be used in this recipe."
+  },
+  "no_more_of_that_resource_in": {
+   "lv": "Somā vairs nav šī resursa.",
+   "en": "No more of that resource in your bag."
+  },
+  "the_crafting_grid_is_full": {
+   "lv": "Crafting režģis ir pilns.",
+   "en": "The crafting grid is full."
+  },
+  "crafted": {
+   "lv": "Izgatavots: ",
+   "en": "Crafted: "
+  },
+  "bag": {
+   "lv": "🎒 Soma",
+   "en": "🎒 Bag"
+  },
+  "craft_items_and_see_what_you": {
+   "lv": "Izgatavo priekšmetus un apskati, kas tev ir līdzi.",
+   "en": "Craft items and see what you're carrying."
+  },
+  "treasure_chest": {
+   "lv": "📦 Dārgumu lāde",
+   "en": "📦 Treasure chest"
+  },
+  "your_things_are_safe_move_items": {
+   "lv": "Tavas mantas ir drošībā! Pārvieto priekšmetus uz somu vai no tās.",
+   "en": "Your things are safe! Move items to or from your bag."
+  },
+  "put_whole_bag_in_chest": {
+   "lv": "➡ Ielikt visu somu lādē",
+   "en": "➡ Put whole bag in chest"
+  },
+  "take_everything_from_chest": {
+   "lv": "⬅ Paņemt visu no lādes",
+   "en": "⬅ Take everything from chest"
+  },
+  "view_bag": {
+   "lv": "🎒 Apskatīt somu",
+   "en": "🎒 View bag"
+  },
+  "get_closer_to_the_chest": {
+   "lv": "Pieej tuvāk lādei! 📦",
+   "en": "Get closer to the chest! 📦"
+  },
+  "the_chest_is_in_your_house": {
+   "lv": "Lāde atrodas tavā mājā. 🏠",
+   "en": "The chest is in your house. 🏠"
+  },
+  "everything_went_into_the_chest": {
+   "lv": "Visas mantas ieliktas lādē! 📦",
+   "en": "Everything went into the chest! 📦"
+  },
+  "everything_taken_from_the_chest": {
+   "lv": "Visas mantas paņemtas no lādes! 🎒",
+   "en": "Everything taken from the chest! 🎒"
+  },
+  "e_open_chest": {
+   "lv": "E  ATVĒRT LĀDI",
+   "en": "E  OPEN CHEST"
+  },
+  "e_sleep": {
+   "lv": "E  GULĒT",
+   "en": "E  SLEEP"
+  },
+  "e_crafting": {
+   "lv": "E  CRAFTING",
+   "en": "E  CRAFTING"
+  },
+  "g_fish": {
+   "lv": "G  MAKŠĶERĒT",
+   "en": "G  FISH"
+  },
+  "turn_music_off": {
+   "lv": "Izslēgt mūziku",
+   "en": "Turn music off"
+  },
+  "turn_music_on": {
+   "lv": "Ieslēgt mūziku",
+   "en": "Turn music on"
+  },
+  "you_entered_the_house_the_wardrobe": {
+   "lv": "Tu iegāji mājā! Skapis ir istabas labajā pusē.",
+   "en": "You entered the house! The wardrobe is on the right side of the room."
+  },
+  "you_left_the_house": {
+   "lv": "Tu izgāji no mājas!",
+   "en": "You left the house!"
+  },
+  "a_zombie_hit_you_1": {
+   "lv": "Zombijs tevi aizskāra! -1 ❤️",
+   "en": "A zombie hit you! -1 ❤️"
+  },
+  "you_re_back_at_your_house": {
+   "lv": "Tu atgriezies pie mājas un īsu brīdi esi pasargāts! 🏠",
+   "en": "You're back at your house and briefly protected! 🏠"
+  },
+  "a_zombie_appeared_in_the_dark": {
+   "lv": "Tumsā parādījās zombijs... 🧟",
+   "en": "A zombie appeared in the dark... 🧟"
+  },
+  "to_fight_first_draw_a_sword": {
+   "lv": "Lai cīnītos, vispirms izvelc zobenu ar taustiņu 4! ⚔️",
+   "en": "To fight, first draw a sword with key 4! ⚔️"
+  },
+  "that_sword_isn_t_in_your_2": {
+   "lv": "Šis zobens nav tavā somā. Pārbaudi inventāru!",
+   "en": "That sword isn't in your bag. Check your inventory!"
+  },
+  "sword_drawn_no_zombie_nearby_get": {
+   "lv": "Zobens ir izvilkts. Tuvumā nav zombija — pieej tam klāt! 🧟",
+   "en": "Sword drawn. No zombie nearby — get closer! 🧟"
+  },
+  "zombie_defeated_you_found_1_apple": {
+   "lv": "Zombijs uzvarēts! Atradi 1 ābolu. 🍎",
+   "en": "Zombie defeated! You found 1 apple. 🍎"
+  },
+  "you_have_no_sword_open_your": {
+   "lv": "Tev somā nav zobena. Atver somu un pārbaudi inventāru! ⚔️",
+   "en": "You have no sword. Open your bag and check your inventory! ⚔️"
+  },
+  "press_x_e_or_space_to": {
+   "lv": "! Nospied X, vai E / Space tuvu zombijam, lai uzbruktu. ⚔️",
+   "en": "! Press X, or E / Space near a zombie, to attack. ⚔️"
+  },
+  "nothing_to_chop_or_mine_nearby": {
+   "lv": "Tuvumā nav koka vai akmens. Pieej resursam tuvāk!",
+   "en": "Nothing to chop or mine nearby. Get closer to a resource!"
+  },
+  "use_the_axe_to_chop_trees": {
+   "lv": "Koka ciršanai izvēlies CIRVI 🪓",
+   "en": "Use the AXE to chop trees 🪓"
+  },
+  "rocks_and_ore_need_the_pickaxe": {
+   "lv": "Akmeņiem un rūdām vajag CIRTNI ⛏️",
+   "en": "Rocks and ore need the PICKAXE ⛏️"
+  },
+  "chopping_the_tree": {
+   "lv": "🪓 Koks tiek cirsts! Vēl ",
+   "en": "🪓 Chopping the tree! "
+  },
+  "hits_left": {
+   "lv": " sitieni.",
+   "en": " hits left."
+  },
+  "breaking_the_rock_or_ore": {
+   "lv": "⛏️ Rūda vai akmens tiek lauzts! Vēl ",
+   "en": "⛏️ Breaking the rock or ore! "
+  },
+  "tree_chopped_you_got_3_wood": {
+   "lv": "Nocirti koku! Savāci 3 koksnes 🪵",
+   "en": "Tree chopped! You got 3 wood 🪵"
+  },
+  "you_got_2_stone": {
+   "lv": "Ieguvi 2 akmeņus! 🪨",
+   "en": "You got 2 stone! 🪨"
+  },
+  "you_found_1_stone_and_2": {
+   "lv": "Atradi 1 akmeni un 2 ogles! ⚫",
+   "en": "You found 1 stone and 2 coal! ⚫"
+  },
+  "you_mined_2_iron_ore": {
+   "lv": "Izraki 2 dzelzs rūdas! ⛓️",
+   "en": "You mined 2 iron ore! ⛓️"
+  },
+  "you_found_a_diamond": {
+   "lv": "Atradis dimantu! 💎",
+   "en": "You found a diamond! 💎"
+  },
+  "you_picked_2_apples": {
+   "lv": "Savāci 2 ābolus! 🍎",
+   "en": "You picked 2 apples! 🍎"
+  },
+  "you_have_no_wood_blocks_open": {
+   "lv": "Tev nav koka bloku. Atver CRAFT un izgatavo to no 2 koksnes! 🧱",
+   "en": "You have no wood blocks. Open CRAFT and make one from 2 wood! 🧱"
+  },
+  "you_can_t_place_a_block": {
+   "lv": "Šeit nevar novietot bloku. Pagriezies pret brīvu zāles vietu.",
+   "en": "You can't place a block here. Face an open patch of ground."
+  },
+  "wood_block_placed": {
+   "lv": "Novietoji koka bloku! 🧱",
+   "en": "Wood block placed! 🧱"
+  },
+  "you_have_no_crafting_table_open": {
+   "lv": "Tev nav darbagalda. Atver CRAFT un izgatavo to no 4 koksnes! 🧰",
+   "en": "You have no crafting table. Open CRAFT and make one from 4 wood! 🧰"
+  },
+  "you_can_t_place_a_crafting": {
+   "lv": "Šeit nevar novietot darbagaldu. Pagriezies pret brīvu zāles vietu.",
+   "en": "You can't place a crafting table here. Face an open patch of ground."
+  },
+  "crafting_table_placed_walk_up_and": {
+   "lv": "Novietoji darbagaldu! Pieej klāt un nospied E. 🧰",
+   "en": "Crafting table placed! Walk up and press E. 🧰"
+  },
+  "a_torch_needs_1_wood_and": {
+   "lv": "Lāpai vajag 1 koksni un 1 ogli. Atrodi ogles alā!",
+   "en": "A torch needs 1 wood and 1 coal. Find coal in a cave!"
+  },
+  "you_crafted_a_torch": {
+   "lv": "Izgatavoji lāpu! 🔥",
+   "en": "You crafted a torch! 🔥"
+  },
+  "you_have_no_apples": {
+   "lv": "Tev nav ābolu!",
+   "en": "You have no apples!"
+  },
+  "your_food_is_already_full": {
+   "lv": "Ēdiens jau ir pilns!",
+   "en": "Your food is already full!"
+  },
+  "you_ate_an_apple_strength_restored": {
+   "lv": "Apēdi ābolu. Spēki atjaunoti!",
+   "en": "You ate an apple. Strength restored!"
+  },
+  "you_can_only_sleep_in_your": {
+   "lv": "Gulēt vari tikai savā mājā. 🏠",
+   "en": "You can only sleep in your own house. 🏠"
+  },
+  "get_closer_to_the_bed_and": {
+   "lv": "Pieej tuvāk gultai un mēģini vēlreiz. 🛏️",
+   "en": "Get closer to the bed and try again. 🛏️"
+  },
+  "it_s_still_daytime_you_can": {
+   "lv": "Vēl ir diena! Gultā vari gulēt tikai naktī. 🌞",
+   "en": "It's still daytime! You can only sleep at night. 🌞"
+  },
+  "to_fish_step_onto_the_wooden": {
+   "lv": "Lai makšķerētu, uzkāp uz koka laipas pie dīķa! 🎣",
+   "en": "To fish, step onto the wooden pier by the pond! 🎣"
+  },
+  "you_caught_a_fish": {
+   "lv": "Noķēri zivi! 🐟",
+   "en": "You caught a fish! 🐟"
+  },
+  "you_caught_2_fish": {
+   "lv": "Noķēri 2 zivis! 🐟🐟",
+   "en": "You caught 2 fish! 🐟🐟"
+  },
+  "the_fish_didn_t_bite_this": {
+   "lv": "Zivs šoreiz neiekoda. Pamēģini vēlreiz! 🎣",
+   "en": "The fish didn't bite this time. Try again! 🎣"
+  },
+  "go_to_the_wardrobe_chest_bed": {
+   "lv": "Pieej pie skapja, lādes, gultas vai durvīm.",
+   "en": "Go to the wardrobe, chest, bed or door."
+  },
+  "game_saved_on_this_device": {
+   "lv": "Spēle saglabāta šajā ierīcē! 💾",
+   "en": "Game saved on this device! 💾"
+  },
+  "couldn_t_save_because_of_your": {
+   "lv": "Neizdevās saglabāt pārlūka iestatījumu dēļ.",
+   "en": "Couldn't save because of your browser settings."
+  },
+  "start_over_your_current_save_will": {
+   "lv": "Sākt spēli no jauna? Pašreizējais saglabājums tiks dzēsts.",
+   "en": "Start over? Your current save will be deleted."
+  },
+  "welcome_to_block_world": {
+   "lv": "Laipni lūgts Bloku pasaulē!",
+   "en": "Welcome to Block World!"
+  },
+  "your_goal_is_to_explore_the": {
+   "lv": "Tavs mērķis ir izpētīt pasauli, vākt resursus un uzlabot savu māju. Pie mājas durvīm nospied E vai “Ieiet mājā”. Tev jau ir māja, darbarīki un daži āboli.",
+   "en": "Your goal is to explore the world, gather resources and improve your house. At the front door press E or “Enter house”. You already have a house, tools and a few apples."
+  },
+  "inside_walk_to_the_wardrobe_on": {
+   "lv": "Mājā pieej pie skapja istabas labajā pusē un nospied E vai “Pārģērbties”, lai izvēlētos citu tērpu.",
+   "en": "Inside, walk to the wardrobe on the right side of the room and press E or “Change clothes” to pick another outfit."
+  },
+  "1_learn_to_move": {
+   "lv": "1. Iemācies kustēties",
+   "en": "1. Learn to move"
+  },
+  "on_a_computer_move_with_w": {
+   "lv": "Datorā pārvietojies ar W, A, S, D vai bultiņu taustiņiem. Turi Shift, lai skrietu. Telefonā izmanto virzienu pogas spēles laukuma augšējā labajā stūrī.",
+   "en": "On a computer move with W, A, S, D or the arrow keys. Hold Shift to run. On a phone use the direction buttons in the top-right corner of the game."
+  },
+  "computer_w_up_a_left_s": {
+   "lv": "Dators: W / ↑ uz augšu · A / ← pa kreisi · S / ↓ uz leju · D / → pa labi.\nTelefons: turi bultiņu, nevis tikai pieskaries tai.",
+   "en": "Computer: W / ↑ up · A / ← left · S / ↓ down · D / → right.\nPhone: hold an arrow, don't just tap it."
+  },
+  "2_go_to_a_resource": {
+   "lv": "2. Pieej resursam",
+   "en": "2. Go to a resource"
+  },
+  "find_trees_rocks_or_lumps_of": {
+   "lv": "Atrodi kokus, akmeņus vai ogļu gabalus un pieej tiem tuvāk. Kad esi pietiekami tuvu, pieskaries resursam spēles laukā vai izmanto pogu “🪓 CIRST” vai “⛏️ RAKT” spēles augšējā labajā stūrī. Datorā vari arī spiest E.",
+   "en": "Find trees, rocks or lumps of coal and walk up close. When you're near enough, tap the resource in the game or use the “🪓 CHOP” or “⛏️ MINE” button in the top-right of the game. On a computer you can also press E."
+  },
+  "if_you_see_get_closer_take": {
+   "lv": "Ja parādās ziņa “Pieej tuvāk!”, paiet vēl dažus soļus tuvāk resursam.",
+   "en": "If you see “Get closer!”, take a few more steps toward the resource."
+  },
+  "3_choose_the_right_tool": {
+   "lv": "3. Izvēlies pareizo darbarīku",
+   "en": "3. Choose the right tool"
+  },
+  "trees_need_the_axe_stone_and": {
+   "lv": "Koku ciršanai vajadzīgs cirvis. Akmeņu un ogļu iegūšanai vajadzīga cirtne. Telefonā atsevišķi spied “🪓 CIRST” vai “⛏️ RAKT”; datorspēlē izvēlies cirvi ar 1 un cirtni ar 2 vai pārslēdz ar Q.",
+   "en": "Trees need the axe. Stone and coal need the pickaxe. On a phone use “🪓 CHOP” or “⛏️ MINE” separately; on a computer pick the axe with 1 and the pickaxe with 2, or switch with Q."
+  },
+  "if_you_have_the_wrong_tool": {
+   "lv": "Spēle pati izvēlas pareizo darbarīku: cirvi kokiem, cirtni akmeņiem un rūdām. Koks dod koksni, akmens — akmeņus, ogles — ogles.",
+   "en": "The game picks the right tool for you: axe for trees, pickaxe for rock and ore. Trees give wood, rocks give stone, coal gives coal."
+  },
+  "4_build_and_craft": {
+   "lv": "4. Būvē un izgatavo priekšmetus",
+   "en": "4. Build and craft"
+  },
+  "the_place_wood_block_button_puts": {
+   "lv": "Poga “Novietot koka bloku” novieto bloku tavā priekšā un maksā 2 koksnes. Ar lāpas pogu vari izgatavot lāpu, ja tev ir 1 koksne un 1 ogle. Datorā būvē ar B, bet lāpu gatavo ar F.",
+   "en": "The “Place wood block” button puts a block in front of you and costs 2 wood. The torch button crafts a torch if you have 1 wood and 1 coal. On a computer build with B and craft a torch with F."
+  },
+  "to_build_more_collect_more_wood": {
+   "lv": "Lai uzbūvētu vairāk, vispirms savāc vēl koksni. Lāpas receptei ogles meklē tumšākās akmeņainajās vietās.",
+   "en": "To build more, collect more wood first. Look for coal in the darker, rocky areas."
+  },
+  "5_watch_your_food": {
+   "lv": "5. Uzraugi ēdienu",
+   "en": "5. Watch your food"
+  },
+  "the_hud_at_the_top_shows": {
+   "lv": "HUD augšā rāda dzīvību un ēdienu. Ja ēdiena līmenis ir zemāks par maksimumu, apēd ābolu ar pogu “Apēst ābolu” vai nospied 3. Viens ābols atjauno līdz 4 ēdiena punktiem.",
+   "en": "The HUD at the top shows your health and food. If food is below the maximum, eat an apple with the “Eat apple” button or press 3. One apple restores up to 4 food points."
+  },
+  "you_can_get_apples_from_berry": {
+   "lv": "Ābolus vari iegūt no ogu krūmiem. Neiztērē tos bez vajadzības, ja ēdiena josla jau ir pilna.",
+   "en": "You can get apples from berry bushes. Don't waste them if your food bar is already full."
+  },
+  "6_bag_and_chest": {
+   "lv": "6. Soma un lāde",
+   "en": "6. Bag and chest"
+  },
+  "open_your_bag_with_the_bag": {
+   "lv": "Atver somu ar pogu 🎒 SOMA vai taustiņu R, lai apskatītu visus savus priekšmetus un darbarīkus. Mājā pieej pie lādes un nospied E vai 📦 LĀDE. Lādē vari ielikt priekšmetus vai paņemt tos atpakaļ, arī pārvietot visu uzreiz.",
+   "en": "Open your bag with the 🎒 BAG button or the R key to see all your items and tools. In the house, walk up to the chest and press E or 📦 CHEST. You can put items in or take them back, even everything at once."
+  },
+  "tip_chest_contents_and_your_bag": {
+   "lv": "Padoms: lādes saturs un soma tiek saglabāti kopā ar tavu spēles progresu.",
+   "en": "Tip: chest contents and your bag are saved together with your game progress."
+  },
+  "7_fish_from_the_wooden_pier": {
+   "lv": "7. Makšķerē uz koka laipas",
+   "en": "7. Fish from the wooden pier"
+  },
+  "head_to_the_pond_near_the": {
+   "lv": "Dodies uz dīķi netālu no mājas un uzkāp uz koka laipas, kas iestiepjas ūdenī. Kad stāvi uz laipas, nospied G, E vai pogu “🎣 MAKŠĶERĒT”. Noķertās zivis parādīsies somā un inventāra joslā.",
+   "en": "Head to the pond near the house and step onto the wooden pier that reaches into the water. While standing on the pier press G, E or the “🎣 FISH” button. Caught fish appear in your bag and quick bar."
+  },
+  "you_can_only_fish_while_standing": {
+   "lv": "Makšķerēt var tikai tad, kad spēlētājs stāv uz laipas dēļiem. Ja neesi uz laipas, spēle parādīs norādi.",
+   "en": "You can only fish while standing on the pier boards. If you aren't on the pier, the game will point you there."
+  },
+  "8_save_your_adventure": {
+   "lv": "8. Saglabā savu piedzīvojumu",
+   "en": "8. Save your adventure"
+  },
+  "press_save_to_store_your_position": {
+   "lv": "Spied “Saglabāt”, lai ierīcē saglabātu savu pozīciju, inventāru un pasaules izmaiņas. Spēle arī automātiski saglabā progresu ik pēc 12 sekundēm. Nākamreiz atverot šo pašu spēles failu tajā pašā pārlūkā, saglabājums tiks ielādēts automātiski.",
+   "en": "Press “Save” to store your position, inventory and world changes on this device. The game also autosaves every 12 seconds. Next time you open this game in the same browser, your save loads automatically."
+  },
+  "important_use_the_same_browser_and": {
+   "lv": "Svarīgi: izmanto to pašu pārlūku un nedzēs pārlūka vietnes datus, ja vēlies paturēt saglabājumu.",
+   "en": "Important: use the same browser and don't clear site data if you want to keep your save."
+  },
+  "you_re_ready_for_adventure": {
+   "lv": "Tu esi gatavs piedzīvojumam!",
+   "en": "You're ready for adventure!"
+  },
+  "now_you_know_the_basics_explore": {
+   "lv": "Tagad zini spēles pamatus. Izpēti mežu, savāc resursus, papildini inventāru un izveido savu bloku pasauli. Pamācību vari atvērt jebkurā brīdī ar pogu “Tutorial”.",
+   "en": "Now you know the basics. Explore the forest, gather resources, fill your inventory and build your own block world. You can reopen the tutorial any time with the “Tutorial” button."
+  },
+  "good_luck_builder": {
+   "lv": "Lai veicas, būvētāj! ⛏️🌳",
+   "en": "Good luck, builder! ⛏️🌳"
+  },
+  "9_zombies_and_swords": {
+   "lv": "9. Zombiji un zobeni",
+   "en": "9. Zombies and swords"
+  },
+  "zombies_roam_the_big_world_you": {
+   "lv": "Lielajā pasaulē klīst zombiji. Tev jau ir četri zobeni somā: koka, akmens, dzelzs un dimanta. Tie nav jāizgatavo. Nospied 4, lai izvilktu labāko somā esošo zobenu. Ar 5/6/7 izvēlies akmens/dzelzs/dimanta zobenu. Nospied X, E vai Space, lai uzbruktu tuvam zombijam. Vispirms nospied 4, lai izvilktu labāko zobenu. Telefonā izmanto pogu ⚔️ ZOBENS.",
+   "en": "Zombies roam the big world. You already have four swords in your bag: wood, stone, iron and diamond — no crafting needed. Press 4 to draw the best sword in your bag, or 5/6/7 for the stone/iron/diamond sword. Press X, E or Space to attack a nearby zombie. On a phone use the ⚔️ SWORD button."
+  },
+  "the_rarer_the_material_the_stronger": {
+   "lv": "Jo retāks materiāls, jo spēcīgāks zobens: koka nodara 1, akmens 2, dzelzs 3, dimanta 4 bojājumus. Zombiji var atņemt dzīvības punktus, tāpēc turi pa rokai ābolus!",
+   "en": "The rarer the material, the stronger the sword: wood does 1, stone 2, iron 3, diamond 4 damage. Zombies can take away health, so keep apples handy!"
+  },
+  "finish": {
+   "lv": "Pabeigt ✓",
+   "en": "Finish ✓"
+  },
+  "next": {
+   "lv": "Tālāk →",
+   "en": "Next →"
+  },
+  "tutorial_complete_have_a_great_adventure": {
+   "lv": "Pamācība pabeigta! Lai labs piedzīvojums! ✨",
+   "en": "Tutorial complete! Have a great adventure! ✨"
+  },
+  "get_closer_to_the_door": {
+   "lv": "Pieej tuvāk durvīm.",
+   "en": "Get closer to the door."
+  },
+  "get_closer_to_the_wardrobe_to": {
+   "lv": "Pieej tuvāk skapim, lai pārģērbtos.",
+   "en": "Get closer to the wardrobe to change clothes."
+  },
+  "get_closer_to_the_chest_to": {
+   "lv": "Pieej tuvāk lādei, lai to atvērtu. 📦",
+   "en": "Get closer to the chest to open it. 📦"
+  },
+  "go_to_the_bed_and_press": {
+   "lv": "Pieej pie gultas un nospied E vai GULĒT. 🛏️",
+   "en": "Go to the bed and press E or SLEEP. 🛏️"
+  },
+  "get_closer_to_the_crafting_table": {
+   "lv": "Pieej tuvāk darbagaldam, lai to izmantotu. 🧰",
+   "en": "Get closer to the crafting table to use it. 🧰"
+  },
+  "step_onto_the_pier_to_fish": {
+   "lv": "Uzkāp uz laipas, lai makšķerētu! 🎣",
+   "en": "Step onto the pier to fish! 🎣"
+  },
+  "go_to_the_front_door_to": {
+   "lv": "Pieej pie mājas durvīm, lai ieietu! 🏠",
+   "en": "Go to the front door to enter! 🏠"
+  },
+  "exit_fullscreen": {
+   "lv": "✕ Iziet pilnekrānā",
+   "en": "✕ Exit fullscreen"
+  },
+  "fullscreen": {
+   "lv": "⛶ Pilnekrāns",
+   "en": "⛶ Fullscreen"
+  },
+  "exit_fullscreen_mode": {
+   "lv": "Iziet no pilnekrāna režīma",
+   "en": "Exit fullscreen mode"
+  },
+  "enter_fullscreen_mode": {
+   "lv": "Ieslēgt pilnekrāna režīmu",
+   "en": "Enter fullscreen mode"
+  },
+  "fullscreen_api_is_not_available": {
+   "lv": "Fullscreen API nav pieejams",
+   "en": "Fullscreen API is not available"
+  },
+  "how_to_play": {
+   "lv": "Kā spēlēt",
+   "en": "How to play"
+  },
+  "the_world_is_big_180_140": {
+   "lv": "Pasaule ir bezgalīga — ejot tālāk, tā ģenerējas pati: meži, tuksneši, purvi, sniega lauki un akmeņu augstienes. Nospied M, lai atvērtu karti un apskatītu savu atrašanās vietu. Pārvietojies ar WASD vai bultiņām; turi Shift, lai skrietu. R — atver somu, kur redzams tavs inventārs un 2×2 Crafting režģis. C — atver izgatavošanas izvēlni: 2 koksnes dod 1 bloku, 4 koksnes dod darbagaldu, 1 koksne + 1 ogle dod lāpu. Izvēlies bloku vai darbagaldu ātrajā joslā, lai to novietotu sev priekšā. Pie novietota darbagalda nospied E, lai atvērtu izgatavošanu. Pieej pie lādes mājā un nospied E vai 📦 LĀDE, lai pārvietotu mantas starp somu un lādi. Pieej pie gultas un nospied E vai 🛏️ GULĒT naktī, lai pārietu uz rītu. Pie mājas durvīm nospied E vai 🏠 MĀJA, lai ieietu vai izietu. Pie dīķa uzkāp uz koka laipas un nospied G, E vai 🎣 MAKŠĶERĒT, lai noķertu zivis. Telefonā pogas ir spēles augšējā labajā stūrī. Kokus cērt ar cirvi, akmeņus un ogles — ar cirtni. Ar 1/2 izvēlies cirvi vai cirtni, ar 4 izvelc labāko somā esošo zobenu; ar 5/6/7 izvēlies akmens/dzelzs/dimanta zobenu (visi četri zobeni jau ir somā, CRAFT tos nevajag), ar X, E vai Space uzbrūc tuvam zombijam, ar B novieto izgatavotu bloku, ar C atver izgatavošanu, ar V novieto darbagaldu, ar F gatavo lāpu un ar 3 apēd ābolu. Spied Saglabāt, lai saglabātu progresu; spēle veic arī automātisku saglabāšanu ik pēc 12 sekundēm.",
+   "en": "The world is endless — it generates as you walk: forests, deserts, swamps, snowfields and rocky highlands. Press M to open the map and see where you are. Move with WASD or the arrows; hold Shift to run. R opens your bag with your inventory and a 2×2 crafting grid. C opens the crafting menu: 2 wood makes 1 block, 4 wood makes a crafting table, 1 wood + 1 coal makes a torch. Select a block or crafting table in the quick bar to place it in front of you. Next to a placed crafting table press E to open crafting. Walk up to the chest in the house and press E or 📦 CHEST to move items between your bag and the chest. Go to the bed and press E or 🛏️ SLEEP at night to skip to morning. At the front door press E or 🏠 HOUSE to enter or leave. At the pond, step onto the wooden pier and press G, E or 🎣 FISH to catch fish. On a phone the buttons are in the top-right corner of the game. Chop trees with the axe; mine stone and coal with the pickaxe. Use 1/2 to choose the axe or pickaxe and 4 to draw the best sword in your bag; 5/6/7 choose the stone/iron/diamond sword (all four swords are already in your bag, no CRAFT needed), X, E or Space attacks a nearby zombie, B places a crafted block, C opens crafting, V places a crafting table, F crafts a torch and 3 eats an apple. Press Save to save your progress; the game also autosaves every 12 seconds."
+  },
+  "you_re_the_only_one_in": {
+   "lv": "Pagaidām istabā esi tikai tu.",
+   "en": "You're the only one in the room for now."
+  },
+  "player": {
+   "lv": "Spēlētājs",
+   "en": "Player"
+  },
+  "disconnected_from_the_room": {
+   "lv": "⚪ Atvienots no istabas",
+   "en": "⚪ Disconnected from the room"
+  },
+  "connecting": {
+   "lv": "🟡 Savienojas…",
+   "en": "🟡 Connecting…"
+  },
+  "couldn_t_load_the_online_library": {
+   "lv": "🔴 Neizdevās ielādēt tiešsaistes bibliotēku. Pārbaudi interneta savienojumu un mēģini vēlreiz.",
+   "en": "🔴 Couldn't load the online library. Check your internet connection and try again."
+  },
+  "connection_lost_press_join_to_try": {
+   "lv": "🔴 Savienojums pazuda. Spied Pievienoties, lai mēģinātu vēlreiz.",
+   "en": "🔴 Connection lost. Press Join to try again."
+  },
+  "connected_room": {
+   "lv": "🟢 Pievienots · istaba: ",
+   "en": "🟢 Connected · room: "
+  },
+  "you_joined_the_online_room": {
+   "lv": "Pievienojies online istabai! 🌐",
+   "en": "You joined the online room! 🌐"
+  },
+  "this_page_uses_https_so_the": {
+   "lv": "🔴 Šī lapa ir HTTPS, tāpēc brokera adresei jābūt wss://.",
+   "en": "🔴 This page uses HTTPS, so the broker address must start with wss://."
+  },
+  "invalid_broker_address": {
+   "lv": "🔴 Nederīga brokera adrese.",
+   "en": "🔴 Invalid broker address."
+  },
+  "connection_failed_press_join_to_try": {
+   "lv": "🔴 Savienojums neizdevās. Spied Pievienoties, lai mēģinātu vēlreiz.",
+   "en": "🔴 Connection failed. Press Join to try again."
+  },
+  "connection_lost_retrying": {
+   "lv": "🟡 Savienojums pazuda. Mēģina vēlreiz (",
+   "en": "🟡 Connection lost. Retrying ("
+  },
+  "your_saved_adventure_was_loaded": {
+   "lv": "Ielādēts tavs saglabātais piedzīvojums!",
+   "en": "Your saved adventure was loaded!"
+  },
+  "welcome_your_house_is_already_ready": {
+   "lv": "Laipni lūgts! Tava māja jau ir gatava.",
+   "en": "Welcome! Your house is already ready."
+  },
+  "needs": {
+   "lv": "Vajag: ",
+   "en": "Needs: "
+  },
+  "craft_1": {
+   "lv": "Izgatavot ×1",
+   "en": "Craft ×1"
+  },
+  "player_2": {
+   "lv": "SPĒLĒTĀJS",
+   "en": "PLAYER"
+  },
+  "crafting_in_the_bag": {
+   "lv": "Izgatavošana somā",
+   "en": "Crafting in the bag"
+  },
+  "crafting": {
+   "lv": "Crafting",
+   "en": "Crafting"
+  },
+  "use_the_small_button_next_to": {
+   "lv": "Ar mazo ＋ pogu pie koksnes vai oglēm ieliec resursu crafting režģī. Pieskaries režģa vietai, lai paņemtu to atpakaļ.",
+   "en": "Use the small ＋ button next to wood or coal to put a resource in the crafting grid. Tap a grid slot to take it back."
+  },
+  "inventory_move_items": {
+   "lv": "Inventory — pārvieto priekšmetus",
+   "en": "Inventory — move items"
+  },
+  "on_a_phone_tap_one_item": {
+   "lv": "📱 Telefonā: pieskaries vienam priekšmetam, tad otram, lai samainītu vietām. 💻 Datorā: vari arī vilkt priekšmetu uz citu vietu. Pirmās 9 vietas ir ātrā josla spēles apakšā. Četri zobeni jau ir tavā somā. Pārvieto tos uz ātro joslu vai izvēlies ar taustiņiem 4, 5, 6 un 7.",
+   "en": "📱 On a phone: tap one item, then another to swap them. 💻 On a computer: you can also drag an item to another slot. The first 9 slots are the quick bar at the bottom of the game. You already have four swords in your bag. Move them to the quick bar or pick them with keys 4, 5, 6 and 7."
+  },
+  "recipes_2_1_block_4_crafting": {
+   "lv": "Receptes: 2 🪵 = 1 🧱 bloks · 4 🪵 = 🧰 darbagalds · 1 🪵 + 1 ⚫ = 🔥 lāpa. Četri zobeni jau ir pieejami somā — tos nav jāizgatavo.",
+   "en": "Recipes: 2 🪵 = 1 🧱 block · 4 🪵 = 🧰 crafting table · 1 🪵 + 1 ⚫ = 🔥 torch. The four swords are already in your bag — no need to craft them."
+  },
+  "in_bag": {
+   "lv": "🎒 Somā: ",
+   "en": "🎒 In bag: "
+  },
+  "in_chest": {
+   "lv": "　📦 Lādē: ",
+   "en": "　📦 In chest: "
+  },
+  "put_1_in": {
+   "lv": "➡ Ielikt 1",
+   "en": "➡ Put 1 in"
+  },
+  "take_1": {
+   "lv": "⬅ Paņemt 1",
+   "en": "⬅ Take 1"
+  },
+  "block_world": {
+   "lv": "Bloku pasaule",
+   "en": "Block World"
+  },
+  "explore_the_big_world_build_fish": {
+   "lv": "Izpēti lielo pasauli, būvē, makšķerē un cīnies ⚔️ · Online 23.0",
+   "en": "Explore the big world, build, fish and fight ⚔️ · Online 23.0"
+  },
+  "online_servers": {
+   "lv": "🌐 Online serveri",
+   "en": "🌐 Online servers"
+  },
+  "bag_r": {
+   "lv": "🎒 Soma (R)",
+   "en": "🎒 Bag (R)"
+  },
+  "tutorial": {
+   "lv": "🎓 Tutorial",
+   "en": "🎓 Tutorial"
+  },
+  "help": {
+   "lv": "❔ Palīdzība",
+   "en": "❔ Help"
+  },
+  "save": {
+   "lv": "💾 Saglabāt",
+   "en": "💾 Save"
+  },
+  "restart": {
+   "lv": "↻ No jauna",
+   "en": "↻ Restart"
+  },
+  "health_food": {
+   "lv": "❤️ Dzīvība &amp; 🍎 Ēdiens",
+   "en": "❤️ Health &amp; 🍎 Food"
+  },
+  "world_time": {
+   "lv": "🌤️ Pasaules laiks",
+   "en": "🌤️ World time"
+  },
+  "your_adventure": {
+   "lv": "📍 Tavs piedzīvojums",
+   "en": "📍 Your adventure"
+  },
+  "block_world_game_area": {
+   "lv": "Bloku pasaules spēles lauks",
+   "en": "Block World game area"
+  },
+  "winter_music": {
+   "lv": "Ziemas mūzika",
+   "en": "Winter music"
+  },
+  "music": {
+   "lv": "Mūzika",
+   "en": "Music"
+  },
+  "health_and_food": {
+   "lv": "Dzīvība un ēdiens",
+   "en": "Health and food"
+  },
+  "health": {
+   "lv": "Dzīvība",
+   "en": "Health"
+  },
+  "food": {
+   "lv": "Ēdiens",
+   "en": "Food"
+  },
+  "open_bag_r": {
+   "lv": "Atvērt somu (R)",
+   "en": "Open bag (R)"
+  },
+  "open_bag": {
+   "lv": "Atvērt somu",
+   "en": "Open bag"
+  },
+  "bag_2": {
+   "lv": "SOMA",
+   "en": "BAG"
+  },
+  "open_world_map_m": {
+   "lv": "Atvērt pasaules karti (M)",
+   "en": "Open world map (M)"
+  },
+  "map": {
+   "lv": "KARTE",
+   "en": "MAP"
+  },
+  "world_map": {
+   "lv": "Pasaules karte",
+   "en": "World map"
+  },
+  "world": {
+   "lv": "🗺️ PASAULE",
+   "en": "🗺️ WORLD"
+  },
+  "close_map": {
+   "lv": "Aizvērt karti",
+   "en": "Close map"
+  },
+  "full_world_map": {
+   "lv": "Visas pasaules karte",
+   "en": "Full world map"
+  },
+  "house": {
+   "lv": "🏠 Māja",
+   "en": "🏠 House"
+  },
+  "pier": {
+   "lv": "🎣 Laipa",
+   "en": "🎣 Pier"
+  },
+  "you": {
+   "lv": "● Tu",
+   "en": "● You"
+  },
+  "touch_controls": {
+   "lv": "Skārienvadība",
+   "en": "Touch controls"
+  },
+  "move": {
+   "lv": "KUSTĪBA",
+   "en": "MOVE"
+  },
+  "move_up": {
+   "lv": "Iet uz augšu",
+   "en": "Move up"
+  },
+  "move_left": {
+   "lv": "Iet pa kreisi",
+   "en": "Move left"
+  },
+  "move_down": {
+   "lv": "Iet uz leju",
+   "en": "Move down"
+  },
+  "move_right": {
+   "lv": "Iet pa labi",
+   "en": "Move right"
+  },
+  "tools_and_actions": {
+   "lv": "RĪKI UN DARBĪBAS",
+   "en": "TOOLS AND ACTIONS"
+  },
+  "select_axe_and_chop": {
+   "lv": "Izvēlēties cirvi un cirst",
+   "en": "Select axe and chop"
+  },
+  "chop": {
+   "lv": "🪓 CIRST",
+   "en": "🪓 CHOP"
+  },
+  "select_pickaxe_and_mine": {
+   "lv": "Izvēlēties cirtni un rakt",
+   "en": "Select pickaxe and mine"
+  },
+  "mine": {
+   "lv": "⛏️ RAKT",
+   "en": "⛏️ MINE"
+  },
+  "draw_sword_or_attack_a_zombie": {
+   "lv": "Izvilkt zobenu vai uzbrukt zombijam",
+   "en": "Draw sword or attack a zombie"
+  },
+  "sword": {
+   "lv": "⚔️ ZOBENS",
+   "en": "⚔️ SWORD"
+  },
+  "enter_or_leave_the_house": {
+   "lv": "Ieiet mājā vai iziet no tās",
+   "en": "Enter or leave the house"
+  },
+  "house_2": {
+   "lv": "🏠 MĀJA",
+   "en": "🏠 HOUSE"
+  },
+  "bag_3": {
+   "lv": "🎒 SOMA",
+   "en": "🎒 BAG"
+  },
+  "open_chest_3": {
+   "lv": "Atvērt lādi",
+   "en": "Open chest"
+  },
+  "sleep_in_bed_2": {
+   "lv": "Gulēt gultā",
+   "en": "Sleep in bed"
+  },
+  "fish_from_the_pier": {
+   "lv": "Makšķerēt uz laipas",
+   "en": "Fish from the pier"
+  },
+  "open_crafting": {
+   "lv": "Atvērt izgatavošanu",
+   "en": "Open crafting"
+  },
+  "craft": {
+   "lv": "🧰 CRAFT",
+   "en": "🧰 CRAFT"
+  },
+  "place_block": {
+   "lv": "Novietot bloku",
+   "en": "Place block"
+  },
+  "block": {
+   "lv": "🧱 BLOKS",
+   "en": "🧱 BLOCK"
+  },
+  "full_inventory": {
+   "lv": "🎒 Pilnais inventārs",
+   "en": "🎒 Full inventory"
+  },
+  "wood": {
+   "lv": "Koks",
+   "en": "Wood"
+  },
+  "diamond": {
+   "lv": "Dimants",
+   "en": "Diamond"
+  },
+  "coal": {
+   "lv": "Ogles",
+   "en": "Coal"
+  },
+  "blocks": {
+   "lv": "Bloki",
+   "en": "Blocks"
+  },
+  "crafting_table": {
+   "lv": "Darbagalds",
+   "en": "Crafting table"
+  },
+  "fish_3": {
+   "lv": "Zivis",
+   "en": "Fish"
+  },
+  "press_1_for_the_axe_2": {
+   "lv": "Ar <span class=\"key\">1</span> izvēlies cirvi, ar <span class=\"key\">2</span> cirtni, ar <span class=\"key\">3</span> apēd ābolu. Ar <span class=\"key\">C</span> atver izgatavošanu, bet pie novietota darbagalda nospied <span class=\"key\">E</span>. Ar peli pieskaries resursam spēlētāja tuvumā.",
+   "en": "Press <span class=\"key\">1</span> for the axe, <span class=\"key\">2</span> for the pickaxe, <span class=\"key\">3</span> to eat an apple. Press <span class=\"key\">C</span> to open crafting, or <span class=\"key\">E</span> next to a placed crafting table. Click a nearby resource with the mouse."
+  },
+  "actions": {
+   "lv": "🧰 Darbības",
+   "en": "🧰 Actions"
+  },
+  "craft_torch": {
+   "lv": "🔥 Izgatavot lāpu",
+   "en": "🔥 Craft torch"
+  },
+  "place_block_2": {
+   "lv": "🧱 Novietot bloku",
+   "en": "🧱 Place block"
+  },
+  "crafting_c": {
+   "lv": "🧰 Izgatavošana (C)",
+   "en": "🧰 Crafting (C)"
+  },
+  "eat_apple": {
+   "lv": "🍎 Apēst ābolu",
+   "en": "🍎 Eat apple"
+  },
+  "switch_tool": {
+   "lv": "🪓 Mainīt darbarīku",
+   "en": "🪓 Switch tool"
+  },
+  "sword_2": {
+   "lv": "⚔️ Zobens",
+   "en": "⚔️ Sword"
+  },
+  "go_home": {
+   "lv": "🏠 Iet mājā",
+   "en": "🏠 Go home"
+  },
+  "controls_wasd_arrows_move_shift_run": {
+   "lv": "<b>Vadība:</b> <span class=\"key\">WASD</span> / bultiņas — kustība, <span class=\"key\">Shift</span> — skriet, <span class=\"key\">R</span> — atvērt somu, <span class=\"key\">E</span> — rakt / izmantot, <span class=\"key\">1</span>/<span class=\"key\">2</span> — darbarīks, <span class=\"key\">B</span> — novietot bloku, <span class=\"key\">C</span> — izgatavošana, <span class=\"key\">V</span> — novietot darbagaldu, <span class=\"key\">F</span> — lāpa, <span class=\"key\">3</span> — ābols, <span class=\"key\">4</span> — izvilkt labāko zobenu, <span class=\"key\">5</span>/<span class=\"key\">6</span>/<span class=\"key\">7</span> — izvēlēties akmens/dzelzs/dimanta zobenu, <span class=\"key\">X</span> — uzbrukt ar izvilktu zobenu, <span class=\"key\">E</span> vai <span class=\"key\">Space</span> — uzbrukt / izmantot, <span class=\"key\">G</span> — makšķerēt (stāvot uz laipas).",
+   "en": "<b>Controls:</b> <span class=\"key\">WASD</span> / arrows — move, <span class=\"key\">Shift</span> — run, <span class=\"key\">R</span> — open bag, <span class=\"key\">E</span> — mine / use, <span class=\"key\">1</span>/<span class=\"key\">2</span> — tool, <span class=\"key\">B</span> — place block, <span class=\"key\">C</span> — crafting, <span class=\"key\">V</span> — place crafting table, <span class=\"key\">F</span> — torch, <span class=\"key\">3</span> — apple, <span class=\"key\">4</span> — draw best sword, <span class=\"key\">5</span>/<span class=\"key\">6</span>/<span class=\"key\">7</span> — choose stone/iron/diamond sword, <span class=\"key\">X</span> — attack with drawn sword, <span class=\"key\">E</span> or <span class=\"key\">Space</span> — attack / use, <span class=\"key\">G</span> — fish (standing on the pier)."
+  },
+  "explore_a_huge_180_140_block": {
+   "lv": "Izpēti bezgalīgu pasauli · atrodi tuksnesi, purvu, sniega laukus un akmeņu augstienes · aizsargājies pret zombijiem · saglabā progresu.",
+   "en": "Explore an endless world · find deserts, swamps, snowfields and rocky highlands · defend yourself from zombies · save your progress."
+  },
+  "house_wardrobe": {
+   "lv": "MĀJAS SKAPIS",
+   "en": "HOUSE WARDROBE"
+  },
+  "wardrobe": {
+   "lv": "Drēbju skapis",
+   "en": "Wardrobe"
+  },
+  "pick_an_outfit_and_your_character": {
+   "lv": "Izvēlies tērpu, un tavs tēls uzreiz pārģērbsies.",
+   "en": "Pick an outfit and your character changes right away."
+  },
+  "close_wardrobe": {
+   "lv": "Aizvērt drēbju skapi",
+   "en": "Close wardrobe"
+  },
+  "outfits": {
+   "lv": "Tērpi",
+   "en": "Outfits"
+  },
+  "wearing": {
+   "lv": "Uzvilkts",
+   "en": "Wearing"
+  },
+  "crafting_table_2": {
+   "lv": "🧰 Izgatavošanas darbagalds",
+   "en": "🧰 Crafting table"
+  },
+  "craft_blocks_and_your_own_crafting": {
+   "lv": "Izgatavo blokus un savu darbagaldu no savāktajiem resursiem.",
+   "en": "Craft blocks and your own crafting table from the resources you've collected."
+  },
+  "close_crafting": {
+   "lv": "Aizvērt izgatavošanu",
+   "en": "Close crafting"
+  },
+  "your_bag": {
+   "lv": "🎒 Tava soma",
+   "en": "🎒 Your bag"
+  },
+  "everything_you_re_carrying_is_here": {
+   "lv": "Šeit redzi visu, ko nēsā līdzi.",
+   "en": "Everything you're carrying is here."
+  },
+  "close": {
+   "lv": "Aizvērt",
+   "en": "Close"
+  },
+  "create_your_own_room_or_join": {
+   "lv": "Izveido savu istabu vai pievienojies draugam.",
+   "en": "Create your own room or join a friend."
+  },
+  "your_name": {
+   "lv": "Tavs vārds",
+   "en": "Your name"
+  },
+  "broker_address_optional": {
+   "lv": "Brokera adrese (nav obligāta)",
+   "en": "Broker address (optional)"
+  },
+  "leave_empty_chosen_automatically": {
+   "lv": "Atstāj tukšu — izvēlas automātiski",
+   "en": "Leave empty — chosen automatically"
+  },
+  "room_name": {
+   "lv": "Istabas nosaukums",
+   "en": "Room name"
+  },
+  "join_create": {
+   "lv": "Pievienoties / izveidot",
+   "en": "Join / create"
+  },
+  "disconnect": {
+   "lv": "Atvienoties",
+   "en": "Disconnect"
+  },
+  "not_connected_press_join": {
+   "lv": "⚪ Nav pievienots. Spied Pievienoties.",
+   "en": "⚪ Not connected. Press Join."
+  },
+  "players_in_room": {
+   "lv": "Spēlētāji istabā",
+   "en": "Players in room"
+  },
+  "quick_help_nothing_to_install_the": {
+   "lv": "<b>Ātra palīdzība</b><br/>\n    • Nekas nav jāinstalē — spēle izmanto publisku bezservera savienojumu, tāpēc darbojas arī Netlify.<br/>\n    • Iedod draugiem šīs lapas saiti un sarunājiet vienu <b>istabas nosaukumu</b>, piemēram, <b>draugi</b>.<br/>\n    • Visi, kas ievada to pašu istabas nosaukumu, redz cits citu — arī no citām mājām un telefoniem.<br/>\n    • Ja savienojums pazūd, spēle pati mēģina pieslēgties no jauna (arī ar rezerves brokeri).",
+   "en": "<b>Quick help</b><br/>\n    • Nothing to install — the game uses a public serverless connection, so it also works on GitHub Pages and Netlify.<br/>\n    • Give your friends this page's link and agree on one <b>room name</b>, for example <b>friends</b>.<br/>\n    • Everyone who enters the same room name sees each other — even from other houses and phones.<br/>\n    • If the connection drops, the game reconnects by itself (also via a backup broker)."
+  },
+  "in_this_multiplayer_version_only_player": {
+   "lv": "Šajā multiplayer versijā koplietojas spēlētāju atrašanās vietas un vārdi. Inventārs, bloki, zombiji un pasaules izmaiņas katram spēlētājam paliek atsevišķi.",
+   "en": "In this multiplayer version, only player positions and names are shared. Inventory, blocks, zombies and world changes stay separate for each player."
+  },
+  "got_it": {
+   "lv": "Sapratu!",
+   "en": "Got it!"
+  },
+  "game_tutorial": {
+   "lv": "🎓 SPĒLES PAMĀCĪBA",
+   "en": "🎓 GAME TUTORIAL"
+  },
+  "close_tutorial": {
+   "lv": "Aizvērt pamācību",
+   "en": "Close tutorial"
+  },
+  "back": {
+   "lv": "← Atpakaļ",
+   "en": "← Back"
+  },
+  "skip_tutorial": {
+   "lv": "Izlaist pamācību",
+   "en": "Skip tutorial"
+  },
+  "axe_2": {
+   "lv": "Cirvis",
+   "en": "Axe"
+  },
+  "pickaxe_2": {
+   "lv": "Cirtne",
+   "en": "Pickaxe"
+  },
+  "you_drew": {
+   "lv": "Izvilki ",
+   "en": "You drew: "
+  },
+  "time_night": {
+   "lv": "Nakts · {0}. diena",
+   "en": "Night · Day {0}"
+  },
+  "time_day": {
+   "lv": "Diena · {0}. diena",
+   "en": "Daytime · Day {0}"
+  },
+  "good_morning": {
+   "lv": "Labrīt! 🌅 Sākusies {0}. diena.",
+   "en": "Good morning! 🌅 Day {0} has begun."
+  },
+  "healed_by": {
+   "lv": "Atjaunota dzīvība: +{0} ❤️",
+   "en": "Health restored: +{0} ❤️"
+  },
+  "well_rested": {
+   "lv": "Labi izgulējies!",
+   "en": "Well rested!"
+  },
+  "new_day": {
+   "lv": "Sākusies {0}. diena!",
+   "en": "Day {0} has begun!"
+  },
+  "step_of": {
+   "lv": "{0}. SOLIS NO {1}",
+   "en": "STEP {0} OF {1}"
+  },
+  "you_wear": {
+   "lv": "Tu uzvilki: {0}!",
+   "en": "You put on: {0}!"
+  },
+  "zombie_hit": {
+   "lv": "Trāpīji zombijam ar {0}! Zombijam atlikusi dzīvība: {1} ❤️",
+   "en": "You hit the zombie with {0}! Zombie health left: {1} ❤️"
+  },
+  "crafted_named": {
+   "lv": "Izgatavots: {0}! {1}",
+   "en": "Crafted: {0}! {1}"
+  },
+  "craft_slot_n": {
+   "lv": "Crafting vieta {0}, {1}",
+   "en": "Crafting slot {0}, {1}"
+  },
+  "add_to_grid_named": {
+   "lv": "Ielikt {0} crafting režģī",
+   "en": "Put {0} in the crafting grid"
+  },
+  "add_to_grid": {
+   "lv": "Ielikt crafting režģī",
+   "en": "Put in the crafting grid"
+  },
+  "bag_slot_aria": {
+   "lv": "Vieta {0}: {1}, daudzums {2}. Pieskaries, lai pārvietotu.",
+   "en": "Slot {0}: {1}, quantity {2}. Tap to move."
+  },
+  "craft_named": {
+   "lv": "Izgatavot {0}",
+   "en": "Craft {0}"
+  },
+  "selected_x": {
+   "lv": "Izvēlēts: {0}",
+   "en": "Selected: {0}"
+  },
+  "wood_axe": {
+   "lv": "koka cirvis 🪓",
+   "en": "wooden axe 🪓"
+  },
+  "wood_pick": {
+   "lv": "koka cirtne ⛏️",
+   "en": "wooden pickaxe ⛏️"
+  },
+  "equipped_x": {
+   "lv": "Aprīkots: {0}",
+   "en": "Equipped: {0}"
+  },
+  "axe_word": {
+   "lv": "cirvis 🪓",
+   "en": "axe 🪓"
+  },
+  "pick_word": {
+   "lv": "cirtne ⛏️",
+   "en": "pickaxe ⛏️"
+  },
+  "word_empty": {
+   "lv": "tukša",
+   "en": "empty"
+  },
+  "no_valid_recipe": {
+   "lv": "Nav derīgas receptes",
+   "en": "No valid recipe"
+  },
+  "result_word": {
+   "lv": "Rezultāts",
+   "en": "Result"
+  },
+  "title_tagline": {
+   "lv": "Izpēti, būvē, makšķerē un cīnies — savā bloku pasaulē.",
+   "en": "Explore, build, fish and fight — in your own block world."
+  },
+  "singleplayer": {
+   "lv": "🧍 Viena spēlētāja",
+   "en": "🧍 Singleplayer"
+  },
+  "multiplayer": {
+   "lv": "🌐 Daudzspēlētāju",
+   "en": "🌐 Multiplayer"
+  },
+  "language": {
+   "lv": "Valoda",
+   "en": "Language"
+  },
+  "continue_game": {
+   "lv": "▶ Turpināt",
+   "en": "▶ Continue"
+  },
+  "continue_info": {
+   "lv": "{0}. diena · Sēkla {1}",
+   "en": "Day {0} · Seed {1}"
+  },
+  "world_seed": {
+   "lv": "Pasaules sēkla",
+   "en": "World seed"
+  },
+  "seed_placeholder": {
+   "lv": "Atstāj tukšu nejaušai pasaulei",
+   "en": "Leave empty for a random world"
+  },
+  "random_seed": {
+   "lv": "🎲 Nejauši",
+   "en": "🎲 Random"
+  },
+  "create_world": {
+   "lv": "🌱 Jauna pasaule",
+   "en": "🌱 New world"
+  },
+  "seed_help": {
+   "lv": "Tā pati sēkla = tā pati pasaule. Ievadi jebkuru skaitli vai vārdu. Katrai pasaulei ir sava saglabājuma vieta.",
+   "en": "Same seed = same world. Type any number or word. Every world has its own save slot."
+  },
+  "server_room": {
+   "lv": "Serveris (istabas nosaukums)",
+   "en": "Server (room name)"
+  },
+  "seed_optional_mp": {
+   "lv": "Sēkla (nav obligāta)",
+   "en": "Seed (optional)"
+  },
+  "join_server": {
+   "lv": "Pievienoties serverim",
+   "en": "Join server"
+  },
+  "mp_help": {
+   "lv": "Visi vienā serverī ar to pašu sēklu pēta vienu pasauli un redz cits citu. Ja sēklu neievadi, tā tiek ņemta no servera nosaukuma.",
+   "en": "Everyone on the same server and seed explores the same world and sees each other. If you leave the seed empty it is taken from the server name."
+  },
+  "main_menu": {
+   "lv": "☰ Izvēlne",
+   "en": "☰ Menu"
+  },
+  "seed_label": {
+   "lv": "Sēkla",
+   "en": "Seed"
+  },
+  "saved_worlds": {
+   "lv": "Tavas pasaules",
+   "en": "Your worlds"
+  },
+  "new_world_heading": {
+   "lv": "Jauna pasaule",
+   "en": "New world"
+  },
+  "world_name": {
+   "lv": "Pasaules nosaukums",
+   "en": "World name"
+  },
+  "world_default_name": {
+   "lv": "Pasaule {0}",
+   "en": "World {0}"
+  },
+  "legacy_world": {
+   "lv": "Mana pasaule",
+   "en": "My world"
+  },
+  "world_meta": {
+   "lv": "Sēkla {0} · {1}. diena",
+   "en": "Seed {0} · Day {1}"
+  },
+  "no_worlds": {
+   "lv": "Vēl nav pasauļu — izveido jaunu zemāk.",
+   "en": "No worlds yet — create one below."
+  },
+  "play": {
+   "lv": "▶ Spēlēt",
+   "en": "▶ Play"
+  },
+  "delete_world": {
+   "lv": "Dzēst pasauli",
+   "en": "Delete world"
+  },
+  "delete_world_confirm": {
+   "lv": "Dzēst pasauli “{0}”? To nevar atsaukt.",
+   "en": "Delete world “{0}”? This cannot be undone."
+  },
+  "3d_title": {
+   "lv": "Bloku pasaule 3D",
+   "en": "Block World 3D"
+  },
+  "3d_tagline": {
+   "lv": "Izpēti, vāc resursus un būvē — savā 3D bloku pasaulē.",
+   "en": "Explore, gather and build — in your own 3D block world."
+  },
+  "3d_controls": {
+   "lv": "<b>WASD</b> — kustēties · <b>Shift</b> — skriet · <b>Pele</b> — skatīties · <b>Klikšķis</b> / <b>E</b> — cirst, rakt, lauzt · <b>Labais klikšķis</b> / <b>B</b> — novietot bloku · <b>C</b> — izgatavot bloku (2 koksnes) · <b>F</b> — lāpa (1 koksne + 1 ogle) · <b>3</b> — apēst ābolu · <b>Esc</b> — pauze",
+   "en": "<b>WASD</b> — move · <b>Shift</b> — run · <b>Mouse</b> — look · <b>Click</b> / <b>E</b> — chop, mine, break · <b>Right click</b> / <b>B</b> — place block · <b>C</b> — craft block (2 wood) · <b>F</b> — torch (1 wood + 1 coal) · <b>3</b> — eat apple · <b>Esc</b> — pause"
+  },
+  "3d_click_to_play": {
+   "lv": "▶ Spēlēt",
+   "en": "▶ Click to play"
+  },
+  "3d_block_crafted": {
+   "lv": "Izgatavoji koka bloku! 🧱",
+   "en": "You crafted a wood block! 🧱"
+  },
+  "3d_no_block": {
+   "lv": "Tev nav bloku. Nospied C un izgatavo bloku no 2 koksnes! 🧱",
+   "en": "You have no blocks. Press C to craft one from 2 wood! 🧱"
+  },
+  "3d_error": {
+   "lv": "Neizdevās startēt 3D. Pārbaudi interneta savienojumu (three.js) un to, vai pārlūkā ir ieslēgts WebGL.",
+   "en": "Could not start 3D. Check your internet connection (three.js) and that WebGL is enabled in your browser."
+  }
+ }
+}
